@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+
+# Model file (large, optional to exclude)
+model/
+
+# Dataset (not needed in repo)
+data/
+
+# Uploaded images at runtime
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Environment
+.env
+
+# VS Code
+.vscode/

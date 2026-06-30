@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Mask Detector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 650px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3436;
+            margin-bottom: 8px;
+            font-size: 28px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #636e72;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .upload-box {
+            border: 2px dashed #b2bec3;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        input[type="file"] {
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 16px;
+            background: #00b894;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #00a382;
+        }
+
+        .error {
+            margin-top: 16px;
+            color: #e17055;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .result-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .result-section img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .detection-list {
+            margin-top: 16px;
+            text-align: left;
+        }
+
+        .detection-item {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .mask {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .no-mask {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Face Mask Detector</h1>
+        <p class="subtitle">Upload an image to detect faces and check for masks</p>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+            <div class="upload-box">
+                <p>Choose an image with a visible face</p>
+                <input type="file" name="image" accept="image/*" required>
+            </div>
+            <button type="submit">Detect Mask</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if results %}
+            <div class="result-section">
+                <h3>Detection Result</h3>
+                <img src="/{{ result_image }}" alt="Result">
+
+                <div class="detection-list">
+                    {% for r in results %}
+                        <div class="detection-item {{ 'mask' if r.label == 'with_mask' else 'no-mask' }}">
+                            {{ r.label.replace('_', ' ').title() }} — {{ r.confidence }}% confidence
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
